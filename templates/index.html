@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>စပါးမျိုးစေ့ အရည်အသွေး စစ်ဆေးရေးစနစ်</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        max-width: 950px;
+        width: 100%;
+        transition: all 0.3s ease;
+      }
+      h1 {
+        text-align: center;
+        color: #2d3436;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+      .subtitle {
+        text-align: center;
+        color: #636e72;
+        margin-bottom: 30px;
+        font-size: 16px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 8px;
+        font-size: 15px;
+      }
+      select,
+      input[type="file"],
+      input[type="number"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #dfe6e9;
+        border-radius: 10px;
+        font-size: 16px;
+        background: #f8f9fa;
+      }
+      select:focus,
+      input:focus {
+        border-color: #6c5ce7;
+        outline: none;
+        background: white;
+      }
+      .upload-area {
+        border: 2px dashed #b2bec3;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+      .upload-area:hover {
+        border-color: #6c5ce7;
+        background: #f0f0ff;
+      }
+      .upload-area i {
+        font-size: 48px;
+        color: #6c5ce7;
+        margin-bottom: 10px;
+      }
+      .file-name {
+        margin-top: 10px;
+        color: #2d3436;
+        font-weight: 500;
+      }
+      .manual-scale-input {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .manual-scale-input input {
+        flex: 1;
+      }
+      .manual-scale-input small {
+        color: #636e72;
+        font-size: 13px;
+      }
+      .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-top: 10px;
+      }
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+      }
+      .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      #resultArea {
+        margin-top: 30px;
+        display: none;
+      }
+      .result-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+      .status-pass {
+        background: #d4edda;
+        color: #155724;
+        border: 2px solid #28a745;
+      }
+      .status-fail {
+        background: #f8d7da;
+        color: #721c24;
+        border: 2px solid #dc3545;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+      .stat-box {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .stat-box .number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2d3436;
+      }
+      .stat-box .label {
+        font-size: 12px;
+        color: #636e72;
+        margin-top: 5px;
+      }
+      .seed-list {
+        max-height: 400px;
+        overflow-y: auto;
+        margin-top: 15px;
+      }
+      .seed-item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        background: white;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        border-left: 5px solid #6c5ce7;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+      .seed-item:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .seed-item .badge {
+        padding: 3px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge-pass {
+        background: #d4edda;
+        color: #155724;
+      }
+      .badge-fail {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .reason-text {
+        width: 100%;
+        margin-top: 6px;
+        font-size: 12px;
+        padding: 6px 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        color: #636e72;
+      }
+      .planting-advice-box {
+        margin-top: 15px;
+        padding: 15px;
+        background: #e3f2fd;
+        border-radius: 10px;
+        font-weight: 600;
+        text-align: center;
+        border-left: 4px solid #0d47a1;
+        font-size: 16px;
+      }
+      .planting-advice-box.excellent {
+        background: #d4edda;
+        border-left-color: #28a745;
+        color: #155724;
+      }
+      .planting-advice-box.good {
+        background: #fff3cd;
+        border-left-color: #ffc107;
+        color: #856404;
+      }
+      .planting-advice-box.moderate {
+        background: #ffe5d0;
+        border-left-color: #fd7e14;
+        color: #7b3f00;
+      }
+      .planting-advice-box.poor {
+        background: #f8d7da;
+        border-left-color: #dc3545;
+        color: #721c24;
+      }
+      .visualization-img {
+        width: 100%;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #6c5ce7;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+        display: none;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .scale-info {
+        background: #e7f5ff;
+        padding: 8px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        color: #0c63e4;
+        font-weight: 500;
+        text-align: center;
+      }
+      .soil-info-box {
+        background: #fff3e0;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border-left: 4px solid #e65100;
+        font-size: 14px;
+      }
+      .soil-info-box strong {
+        color: #e65100;
+      }
+      /* Chat Styles */
+      .chat-section {
+        margin-top: 30px;
+        border-top: 2px solid #eee;
+        padding-top: 20px;
+      }
+      .chat-messages {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        background: #fafafa;
+      }
+      .chat-input-area {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .chat-input-area input {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+      .chat-input-area button {
+        padding: 12px 24px;
+        background: #2e7d32;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .chat-input-area button:hover {
+        background: #1b5e20;
+      }
+      .chat-msg-user {
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      .chat-msg-user span {
+        background: #6c5ce7;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        max-width: 80%;
+      }
+      .chat-msg-ai {
+        text-align: left;
+        margin-bottom: 10px;
+      }
+      .chat-msg-ai span {
+        background: #e8f5e9;
+        color: #1b5e20;
+        padding: 8px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        max-width: 80%;
+        white-space: pre-wrap;
+      }
+      .chat-loading {
+        color: #999;
+        margin-bottom: 10px;
+        font-style: italic;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .seed-item {
+          font-size: 12px;
+          padding: 8px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌾 စပါးမျိုးစေ့ အရည်အသွေး စစ်ဆေးရေးစနစ်</h1>
+      <p class="subtitle">
+        အမျိုးအစား ရွေးပါ → မြေရွေးပါ → ပုံတင်ပါ → ရလဒ်ကို ကြည့်ရှုပါ
+      </p>
+
+      <form id="uploadForm" enctype="multipart/form-data">
+        <!-- ၁။ စပါးအမျိုးအစား Dropdown -->
+        <div class="form-group">
+          <label for="varietySelect">🌱 ၁။ စပါးအမျိုးအစားကို ရွေးချယ်ပါ</label>
+          <select id="varietySelect" name="variety" required>
+            <option value="">-- ကျေးဇူးပြု၍ ရွေးပါ --</option>
+            {% for variety in varieties %}
+            <option value="{{ variety }}">{{ variety }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- ၂။ မြေအမျိုးအစား Dropdown -->
+        <div class="form-group">
+          <label for="soilSelect"
+            >🌍 ၂။ စိုက်ပျိုးမည့်မြေအမျိုးအစားကို ရွေးချယ်ပါ</label
+          >
+          <select id="soilSelect" name="soil_type" required>
+            <option value="">-- ကျေးဇူးပြု၍ ရွေးပါ --</option>
+            {% for soil in soil_types %}
+            <option value="{{ soil.key }}">{{ soil.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- ၃။ ပုံတင်ရန် -->
+        <div class="form-group">
+          <label for="imageInput">🖼️ ၃။ စပါးစေ့ပုံကို တင်ပါ</label>
+          <div class="upload-area" id="uploadArea">
+            <i>📤</i>
+            <p style="color: #636e72">
+              ဤနေရာကို နှိပ်ပြီး ပုံရွေးပါ သို့မဟုတ် ဆွဲချပါ
+            </p>
+            <input
+              type="file"
+              id="imageInput"
+              name="image"
+              accept="image/*"
+              style="display: none"
+              required
+            />
+            <div class="file-name" id="fileName">ပုံမရွေးရသေးပါ</div>
+          </div>
+        </div>
+
+        <!-- ၄။ Manual Scale Input -->
+        <div class="form-group">
+          <label for="manualScale"
+            >📏 ၄။ Manual Scale (px/mm) - စိတ်ကြိုက်ထည့်ရန်</label
+          >
+          <div class="manual-scale-input">
+            <input
+              type="number"
+              step="0.1"
+              id="manualScale"
+              name="manual_scale"
+              placeholder="ဥပမာ - 37.9 (မသိရင် ဗလာထားပါ)"
+            />
+            <small
+              >Auto-Detect မရရင် ကိုယ်တိုင်ထည့်ပါ။ (1cm မှာ Pixel ရေကို 10
+              နဲ့စားပါ)</small
+            >
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          🔍 စစ်ဆေးမည်
+        </button>
+      </form>
+
+      <div class="loader" id="loader"></div>
+
+      <!-- Result Area -->
+      <div id="resultArea">
+        <div class="result-card">
+          <div id="statusBadge" class="status-badge"></div>
+          <div id="scaleInfo" class="scale-info"></div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="number" id="totalSeeds">0</div>
+              <div class="label">စုစုပေါင်းစေ့</div>
+            </div>
+            <div class="stat-box">
+              <div class="number" id="passedSeeds">0</div>
+              <div class="label">အောင်မြင်သောစေ့</div>
+            </div>
+            <div class="stat-box">
+              <div class="number" id="passRate">0%</div>
+              <div class="label">အောင်နှုန်း</div>
+            </div>
+            <div class="stat-box">
+              <div class="number" id="avgLength">0</div>
+              <div class="label">ပျမ်းမျှအလျား (mm)</div>
+            </div>
+            <div class="stat-box">
+              <div class="number" id="avgWidth">0</div>
+              <div class="label">ပျမ်းမျှအနံ (mm)</div>
+            </div>
+          </div>
+
+          <!-- Soil Info -->
+          <div
+            id="soilInfoBox"
+            class="soil-info-box"
+            style="display: none"
+          ></div>
+
+          <!-- Planting Advice (ထည့်သွင်းထားတယ်) -->
+          <div id="plantingAdviceContainer"></div>
+
+          <h4 style="margin-top: 20px">📋 တစ်စေ့ချင်းစီ အသေးစိတ်</h4>
+          <div class="seed-list" id="seedList"></div>
+
+          <h4 style="margin-top: 20px">🖼️ ရလဒ်ပုံ</h4>
+          <img
+            id="resultImage"
+            class="visualization-img"
+            src=""
+            alt="Result Visualization"
+          />
+        </div>
+      </div>
+
+      <!-- ===== CHAT SECTION ===== -->
+      <div class="chat-section">
+        <h4>💬 မေးမြန်းလို့ရပါတယ် (Chat with AI)</h4>
+        <div id="chatMessages" class="chat-messages">
+          <p style="color: #999; text-align: center">
+            အောက်ပါအကွက်မှာ မေးခွန်းရိုက်ထည့်ပါ။
+          </p>
+        </div>
+        <div class="chat-input-area">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="မေးခွန်းရိုက်ထည့်ပါ..."
+          />
+          <button id="chatSendBtn">ပို့မည်</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ================================================================
+      // ၁။ Main Form Submit
+      // ================================================================
+      const form = document.getElementById("uploadForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const loader = document.getElementById("loader");
+      const resultArea = document.getElementById("resultArea");
+      const fileInput = document.getElementById("imageInput");
+      const fileName = document.getElementById("fileName");
+      const uploadArea = document.getElementById("uploadArea");
+
+      uploadArea.addEventListener("click", () => fileInput.click());
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = "#6c5ce7";
+        uploadArea.style.background = "#f0f0ff";
+      });
+      uploadArea.addEventListener("dragleave", () => {
+        uploadArea.style.borderColor = "#b2bec3";
+        uploadArea.style.background = "#f8f9fa";
+      });
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = "#b2bec3";
+        uploadArea.style.background = "#f8f9fa";
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          updateFileName(e.dataTransfer.files[0].name);
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files.length) updateFileName(e.target.files[0].name);
+      });
+
+      function updateFileName(name) {
+        fileName.textContent = `📎 ${name}`;
+        fileName.style.color = "#2d3436";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const variety = document.getElementById("varietySelect").value;
+        const soil = document.getElementById("soilSelect").value;
+        const image = fileInput.files[0];
+        const manualScale = document.getElementById("manualScale").value;
+
+        if (!variety) {
+          alert("ကျေးဇူးပြု၍ စပါးအမျိုးအစားကို ရွေးချယ်ပါ။");
+          return;
+        }
+        if (!soil) {
+          alert("ကျေးဇူးပြု၍ မြေအမျိုးအစားကို ရွေးချယ်ပါ။");
+          return;
+        }
+        if (!image) {
+          alert("ကျေးဇူးပြု၍ ပုံတစ်ပုံကို တင်ပါ။");
+          return;
+        }
+
+        loader.style.display = "block";
+        resultArea.style.display = "none";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ စစ်ဆေးနေပါသည်...";
+
+        const formData = new FormData();
+        formData.append("variety", variety);
+        formData.append("soil_type", soil);
+        formData.append("image", image);
+        if (manualScale) formData.append("manual_scale", manualScale);
+
+        try {
+          const response = await fetch("/api/upload", {
+            method: "POST",
+            body: formData,
+          });
+          const data = await response.json();
+
+          if (data.error) {
+            alert("Error: " + data.error);
+            return;
+          }
+          displayResults(data);
+        } catch (error) {
+          alert("Server Error: " + error.message);
+        } finally {
+          loader.style.display = "none";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "🔍 စစ်ဆေးမည်";
+        }
+      });
+
+      // ================================================================
+      // ၂။ Display Results (အဆင့်သတ်မှတ်ချက်ပါ)
+      // ================================================================
+      function displayResults(data) {
+        resultArea.style.display = "block";
+
+        // Status Badge
+        const badge = document.getElementById("statusBadge");
+        const isPass = data.overall_status.includes("PASS");
+        badge.textContent = isPass
+          ? "✅ " + data.overall_status
+          : "❌ " + data.overall_status;
+        badge.className =
+          "status-badge " + (isPass ? "status-pass" : "status-fail");
+
+        // Scale Info
+        document.getElementById("scaleInfo").textContent =
+          `📏 Used Scale: 1 mm = ${data.scale_used || "N/A"} pixels`;
+
+        // Stats
+        document.getElementById("totalSeeds").textContent = data.total_seeds;
+        document.getElementById("passedSeeds").textContent = data.passed_seeds;
+        document.getElementById("passRate").textContent = data.pass_rate + "%";
+        document.getElementById("avgLength").textContent =
+          data.avg_length_mm || 0;
+        document.getElementById("avgWidth").textContent =
+          data.avg_width_mm || 0;
+
+        // Soil Info
+        const soilBox = document.getElementById("soilInfoBox");
+        if (data.soil_info) {
+          soilBox.style.display = "block";
+          soilBox.innerHTML = `
+                <strong>🌍 ${data.soil_info.name}</strong><br>
+                📊 pH: ${data.soil_info.ph}<br>
+                📝 ${data.soil_info.properties}<br>
+                📌 တွေ့ရှိရဒေသ: ${data.soil_info.regions}
+            `;
+        } else {
+          soilBox.style.display = "none";
+        }
+
+        // ============================================================
+        // 🌱 Planting Advice (အဆင့်အလိုက် အရောင်ပြောင်းမယ်)
+        // ============================================================
+        const plantingContainer = document.getElementById(
+          "plantingAdviceContainer",
+        );
+        if (data.planting_advice) {
+          let adviceClass = "planting-advice-box";
+          const advice = data.planting_advice;
+          if (advice.includes("သင့်လျော်ပါသည်")) {
+            adviceClass += " excellent";
+          } else if (advice.includes("အနည်းငယ်ရှိပါသည်")) {
+            adviceClass += " good";
+          } else if (advice.includes("မသင့်လျော်ပါ")) {
+            adviceClass += " poor";
+          } else {
+            adviceClass += " moderate";
+          }
+          plantingContainer.innerHTML = `<div class="${adviceClass}">🌱 ${data.planting_advice}</div>`;
+        } else {
+          plantingContainer.innerHTML = "";
+        }
+
+        // ============================================================
+        // 📋 Seed List (အဆင့်သတ်မှတ်ချက်ပါ)
+        // ============================================================
+        const seedList = document.getElementById("seedList");
+        seedList.innerHTML = "";
+
+        data.seeds.forEach((seed) => {
+          const div = document.createElement("div");
+          div.className = "seed-item";
+
+          // Grade အလိုက် ဘောင်အရောင်
+          const gradeColors = {
+            excellent: "#28a745",
+            good: "#ffc107",
+            moderate: "#fd7e14",
+            poor: "#dc3545",
+          };
+          div.style.borderLeftColor = gradeColors[seed.grade] || "#6c5ce7";
+
+          const gradeEmoji = {
+            excellent: "🌟",
+            good: "👍",
+            moderate: "⚠️",
+            poor: "❌",
+          };
+
+          let html = `<span><strong>${seed.seed_id}</strong> | ${seed.length_mm}mm × ${seed.width_mm}mm | အချိုး ${seed.aspect_ratio} | အစက် ${seed.spot_percentage}%</span>`;
+          html += `<span>${gradeEmoji[seed.grade] || ""} ${seed.grade_label}</span>`;
+          html += `<span class="badge ${seed.is_passed ? "badge-pass" : "badge-fail"}">${seed.is_passed ? "✅ အောင်" : "❌ ကျ"}</span>`;
+          div.innerHTML = html;
+
+          // Grade Advice
+          if (seed.grade_advice) {
+            const adviceDiv = document.createElement("div");
+            adviceDiv.className = "reason-text";
+            adviceDiv.style.color = gradeColors[seed.grade] || "#636e72";
+            adviceDiv.textContent = "💡 " + seed.grade_advice;
+            div.appendChild(adviceDiv);
+          }
+
+          seedList.appendChild(div);
+        });
+
+        // ============================================================
+        // 🖼️ Visualization
+        // ============================================================
+        if (data.visualization_path) {
+          document.getElementById("resultImage").src =
+            "/" + data.visualization_path + "?t=" + new Date().getTime();
+        }
+
+        // Clear chat history on new upload
+        document.getElementById("chatMessages").innerHTML =
+          `<p style="color: #999; text-align: center;">အောက်ပါအကွက်မှာ မေးခွန်းရိုက်ထည့်ပါ။</p>`;
+
+        resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // ================================================================
+      // ၃။ Chat Logic
+      // ================================================================
+      const chatInput = document.getElementById("chatInput");
+      const chatSendBtn = document.getElementById("chatSendBtn");
+      const chatMessages = document.getElementById("chatMessages");
+
+      chatSendBtn.addEventListener("click", sendChatMessage);
+      chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendChatMessage();
+      });
+
+      async function sendChatMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        if (
+          chatMessages.children.length === 1 &&
+          chatMessages.children[0].tagName === "P"
+        ) {
+          chatMessages.innerHTML = "";
+        }
+
+        const userDiv = document.createElement("div");
+        userDiv.className = "chat-msg-user";
+        userDiv.innerHTML = `<span>${message}</span>`;
+        chatMessages.appendChild(userDiv);
+        chatInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        const loadingDiv = document.createElement("div");
+        loadingDiv.className = "chat-loading";
+        loadingDiv.textContent = "⏳ စဉ်းစားနေပါ...";
+        chatMessages.appendChild(loadingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message }),
+          });
+          const data = await response.json();
+
+          chatMessages.removeChild(loadingDiv);
+
+          if (data.error) {
+            const errDiv = document.createElement("div");
+            errDiv.style.color = "red";
+            errDiv.textContent = "❌ " + data.error;
+            chatMessages.appendChild(errDiv);
+          } else {
+            const aiDiv = document.createElement("div");
+            aiDiv.className = "chat-msg-ai";
+            aiDiv.innerHTML = `<span>${data.reply}</span>`;
+            chatMessages.appendChild(aiDiv);
+          }
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        } catch (error) {
+          chatMessages.removeChild(loadingDiv);
+          alert("Error: " + error.message);
+        }
+      }
+    </script>
+  </body>
+</html>
